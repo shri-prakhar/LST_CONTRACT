@@ -46,7 +46,7 @@ describe("lst-platform", () => {
     const transaction = await provider.connection.requestAirdrop(user.publicKey , 5 * LAMPORTS_PER_SOL);
     await provider.connection.confirmTransaction(transaction , "confirmed");
     const accountInfo = await provider.connection.getAccountInfo(user.publicKey)
-    console.log(globalState , vaultState , userState , user.publicKey , admin.publicKey )
+    console.log(globalState , vaultState , userState , user.publicKey , admin.publicKey , psolMint_key)
     assert.ok(accountInfo.lamports == 5 * LAMPORTS_PER_SOL)
   })
 
